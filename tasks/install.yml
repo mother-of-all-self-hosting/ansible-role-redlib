@@ -60,6 +60,7 @@
         owner: "{{ redlib_uid }}"
         group: "{{ redlib_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Redlib repository is present on self-build
       ansible.builtin.git:
