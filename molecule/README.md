@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -67,6 +67,10 @@ Verification goes past "the container is up":
 - the container is checked to run the image tag `redlib_version` names, to have been created from the image that tag points at right now, and to run a process reporting the version that image's own binary reports
 - the container is checked to be read-only, capability-less, running as the configured user, on the role's network, with the role's additional volume mounted read-only
 - the restart counter is watched for 45 seconds with everything already answering, because `Restart=always` makes a crash loop read as `active`
+
+### `default-stale-container`
+
+Tests that Redlib is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
